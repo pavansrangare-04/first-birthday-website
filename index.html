@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Shreya 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+  background:linear-gradient(180deg,#ffd6e8,#ffeef8);
+  color:#4a0033;
+}
+
+/* Sections */
+section,header{
+  width:100%;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  padding:50px 20px;
+  overflow:hidden;
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  width:25px;
+  height:25px;
+  background:linear-gradient(45deg,#ff4b6e,#ff92b3);
+  transform:rotate(-45deg);
+  animation:floatHeart linear infinite;
+  z-index:0;
+  opacity:0.8;
+}
+.heart::before,.heart::after{
+  content:'';
+  position:absolute;
+  width:25px;
+  height:25px;
+  background:inherit;
+  border-radius:50%;
+}
+.heart::before{top:-12.5px;left:0;}
+.heart::after{left:12.5px;top:0;}
+@keyframes floatHeart{
+  0%{transform:translateY(100vh) rotate(-45deg) scale(0.5);opacity:0.8;}
+  100%{transform:translateY(-10vh) rotate(-45deg) scale(1.2);opacity:0;}
+}
+
+/* Header */
+header{
+  background:radial-gradient(circle at top,#ffb6c1,#ffc0cb,#ffe4e1);
+  color:white;
+  text-shadow:0 0 15px rgba(255,105,180,0.6);
+}
+header h1{
+  font-family:'Great Vibes',cursive;
+  font-size:4rem;
+  animation:textFade 3s ease-in-out forwards;
+}
+header h2{
+  margin-top:0.5em;
+  font-size:1.5rem;
+  color:#fff5f7;
+  animation:textFade 4s ease-in-out forwards;
+}
+.cake{
+  margin-top:2em;
+  width:260px;
+  height:260px;
+  border-radius:20px;
+  overflow:hidden;
+  animation:glow 2s infinite alternate;
+}
+.cake img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:20px;
+}
+@keyframes glow{
+  from{box-shadow:0 0 20px #ff69b4;}
+  to{box-shadow:0 0 40px #ff99cc;}
+}
+
+/* Quotes Section */
+#quotes{
+  background:linear-gradient(180deg,#fff5f9,#ffe4eb);
+  color:#5a0040;
+  position:relative;
+  padding-top:100px;
+  padding-bottom:100px;
+}
+#quotes h2{
+  font-family:'Great Vibes',cursive;
+  font-size:2.5rem;
+  margin-bottom:2em;
+}
+.quote-container{
+  display:flex;
+  flex-direction:column;
+  gap:40px; /* space between quotes */
+  max-width:800px;
+  margin:0 auto;
+}
+.quote{
+  font-size:1.5rem;
+  opacity:0;
+  animation:textSlide 20s linear infinite;
+}
+.quote:nth-child(1){animation-delay:0s;}
+.quote:nth-child(2){animation-delay:5s;}
+.quote:nth-child(3){animation-delay:10s;}
+.quote:nth-child(4){animation-delay:15s;}
+@keyframes textSlide{
+  0%,20%{opacity:0; transform:translateY(20px);}
+  25%,45%{opacity:1; transform:translateY(0);}
+  50%,100%{opacity:0; transform:translateY(-20px);}
+}
+
+/* Gallery Section */
+#gallery {
+  background:#fff0f5;
+  padding:100px 20px;
+  position:relative;
+}
+#gallery h2 {
+  font-family:'Great Vibes',cursive;
+  font-size:2.5rem;
+  margin-bottom:40px;
+  text-align:center;
+}
+/* Responsive grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap:25px;
+  justify-items: center;
+  align-items: center;
+}
+.gallery-grid img {
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(255,182,193,0.6);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.gallery-grid img:hover {
+  transform: scale(1.05);
+  box-shadow:0 10px 25px rgba(255,182,193,0.8);
+}
+
+/* Message Section */
+#message{
+  background:linear-gradient(180deg,#ffd6e8,#ffb6c1);
+  color:#4a0033;
+  position:relative;
+  padding-top:100px;
+  padding-bottom:100px;
+}
+#message h2{
+  font-family:'Great Vibes',cursive;
+  font-size:2.5rem;
+  margin-bottom:1em;
+}
+.message-box{
+  max-width:700px;
+  font-size:1.2rem;
+  line-height:1.6em;
+  background:rgba(255,255,255,0.5);
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 0 20px rgba(255,182,193,0.5);
+  animation:textFade 3s ease-in-out forwards;
+}
+
+/* Music button */
+.music-btn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:rgba(255,255,255,0.3);
+  border:none;
+  border-radius:50%;
+  width:55px;
+  height:55px;
+  color:#ff69b4;
+  font-size:25px;
+  cursor:pointer;
+  box-shadow:0 0 10px rgba(255,182,193,0.8);
+  transition:transform 0.3s;
+  z-index:1000;
+}
+.music-btn:hover{transform:scale(1.1);}
+
+/* Burst effect */
+.burst{
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:radial-gradient(circle,#ff4b6e,#ff92b3);
+  border-radius:50%;
+  animation:burstAnim 1.5s forwards;
+}
+@keyframes burstAnim{
+  0%{transform:scale(0);opacity:1;}
+  100%{transform:scale(2.5) translate(var(--x),var(--y));opacity:0;}
+}
+
+/* Text fade */
+@keyframes textFade{
+  0%{opacity:0; transform:translateY(20px);}
+  100%{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Happy Birthday Shreya 💖</h1>
+  <h2>With all my love, from Pavan 💕</h2>
+  <div class="cake">
+    <img src="https://uploads.onecompiler.io/443a9zqwa/443a9yeg7/WhatsApp%20Image%202025-10-31%20at%2023.14.04_ec8e37ee.jpg" alt="Birthday Cake">
+  </div>
+</header>
+
+<section id="quotes">
+  <h2>Lovely Quotes for You 💌</h2>
+  <div class="quote-container">
+    <div class="quote">"You make every moment magical, Shreya."</div>
+    <div class="quote">"If I could give you anything, I'd give you the ability to see yourself through my eyes."</div>
+    <div class="quote">"You are my today and all of my tomorrows."</div>
+    <div class="quote">"Every beat of my heart whispers your name."</div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Our Beautiful Memories 📸</h2>
+  <div class="gallery-grid">
+    <img src="https://uploads.onecompiler.io/443a9zqwa/443a9yeg7/WhatsApp%20Image%202025-10-31%20at%2022.51.03_bdf84fed.jpg" alt="Memory 1">
+    <img src="https://uploads.onecompiler.io/443a9zqwa/443a9yeg7/WhatsApp%20Image%202025-10-31%20at%2022.53.08_4df33d8f.jpg" alt="Memory 2">
+    <img src="https://uploads.onecompiler.io/443a9zqwa/443a9yeg7/WhatsApp%20Image%202025-10-31%20at%2022.53.11_0e3c5d90.jpg" alt="Memory 3">
+    <img src="https://uploads.onecompiler.io/443a9zqwa/443a9yeg7/WhatsApp%20Image%202025-10-31%20at%2022.51.04_a9787845.jpg" alt="Memory 4">
+  </div>
+</section>
+
+<section id="message">
+  <h2>My Heartfelt Message 💞</h2>
+  <div class="message-box">
+    Dear Shreya,<br><br>
+    Every second with you feels like a beautiful dream I never want to wake up from.  
+    You’ve filled my life with laughter, warmth, and love beyond measure.  
+    You’re not just my girlfriend — you’re my inspiration, my calm, and my favorite reason to smile.  
+    On your special day, I wish you endless happiness, success, and all the love in the universe.<br><br>
+    ❤️ With all my love,<br>
+    <strong>Pavan</strong>
+  </div>
+</section>
+
+<button class="music-btn" id="musicBtn">🎵</button>
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/02/22/audio_ae66a9b6b8.mp3?filename=soft-romantic-piano-140036.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Floating hearts on all pages
+for(let i=0;i<50;i++){
+  let heart=document.createElement('div');
+  heart.className='heart';
+  heart.style.left=Math.random()*100+'vw';
+  heart.style.top=Math.random()*100+'vh';
+  heart.style.animationDuration=(6+Math.random()*8)+'s';
+  document.body.appendChild(heart);
+}
+
+// Music toggle
+const music=document.getElementById('bgMusic');
+const btn=document.getElementById('musicBtn');
+let playing=false;
+btn.addEventListener('click',()=>{
+  if(!playing){music.play(); btn.textContent='⏸️';}
+  else{music.pause(); btn.textContent='🎵';}
+  playing=!playing;
+});
+
+// Burst effect on page load
+function createBurst(){
+  for(let i=0;i<30;i++){
+    let burst=document.createElement('div');
+    burst.className='burst';
+    let angle=Math.random()*2*Math.PI;
+    let distance=50+Math.random()*100;
+    burst.style.setProperty('--x',Math.cos(angle)*distance+'px');
+    burst.style.setProperty('--y',Math.sin(angle)*distance+'px');
+    burst.style.left=window.innerWidth/2+'px';
+    burst.style.top=window.innerHeight/3+'px';
+    document.body.appendChild(burst);
+    setTimeout(()=>burst.remove(),1500);
+  }
+}
+window.onload=createBurst;
+</script>
+</body>
+</html>
